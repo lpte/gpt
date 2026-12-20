@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT 订阅充值</title>
+<meta name="description" content="ChatGPT Plus / Pro 订阅充值，24 小时自助下单。">
+<style>
+  :root{
+    --green:#0f7b6c;
+    --green-strong:#0a6a5c;
+    --green-soft:#e8f5f1;
+    --ink:#1f2328;
+    --muted:#59636e;
+    --line:#d8dee4;
+    --bg:#f6f8fa;
+    --card:#ffffff;
+    --blue:#0969da;
+    --amber:#9a6700;
+    --amber-soft:#fff8e6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:920px;margin:0 auto;padding:0 20px}
+  .site-header{
+    background:linear-gradient(135deg,#0b6d5f 0%,#0f7b6c 55%,#128a72 100%);
+    color:#fff;
+    padding:46px 0 40px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{
+    width:38px;height:38px;border-radius:10px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.32);
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:700;letter-spacing:-1px;flex:none;
+  }
+  .brand h1{font-size:28px;line-height:1.25;margin:0;font-weight:700;letter-spacing:.3px}
+  .tagline{margin:14px 0 0 50px;font-size:16px;color:rgba(255,255,255,.9)}
+  .toc{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+  .toc .wrap::-webkit-scrollbar{display:none}
+  .toc a{
+    flex:none;text-decoration:none;color:var(--muted);
+    font-size:13.5px;padding:5px 11px;border-radius:6px;white-space:nowrap;
+    transition:background .15s,color .15s;
+  }
+  .toc a:hover{background:var(--green-soft);color:var(--green-strong)}
+  main{padding:32px 0 72px}
+  section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:28px 32px 30px;
+    margin-bottom:20px;
+    scroll-margin-top:64px;
+  }
+  h2{
+    font-size:21px;margin:0 0 18px;padding:0 0 0 14px;
+    border-left:4px solid var(--green);line-height:1.4;font-weight:700;
+  }
+  h3{font-size:16.5px;margin:26px 0 10px;font-weight:700}
+  p{margin:0 0 14px}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:700;color:#0b3f37}
+  code{
+    background:#f0f3f6;border:1px solid #e4e9ee;border-radius:4px;
+    padding:1px 5px;font-size:.9em;
+    font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
+  a{color:var(--blue)}
+  a:hover{text-decoration:underline}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{padding:11px 16px;border-bottom:1px solid #eaeef2;text-align:left;vertical-align:top}
+  thead th{background:#f3f6f8;font-weight:700;color:var(--ink);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfc}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--green-strong)}
+  .price-tbl td:first-child{font-weight:600}
+  .link-box{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:var(--green-soft);border:1px solid #bfe3d8;border-radius:9px;
+    padding:14px 16px;margin:0 0 16px;
+  }
+  .link-box .label{font-weight:700;color:var(--green-strong);font-size:15px;flex:none}
+  .link-box a.link{
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:14.5px;word-break:break-all;font-weight:600;
+  }
+  .copy-btn{
+    margin-left:auto;flex:none;cursor:pointer;
+    background:#fff;color:var(--green-strong);
+    border:1px solid #9fd3c4;border-radius:6px;
+    padding:5px 12px;font-size:13px;font-family:inherit;
+    transition:background .15s;
+  }
+  .copy-btn:hover{background:#f2fbf8}
+  .tip{
+    display:flex;gap:10px;
+    background:#f0faf6;border-left:4px solid var(--green);
+    border-radius:0 8px 8px 0;
+    padding:12px 16px;margin:0 0 16px;color:#245c51;font-size:15px;
+  }
+  .tip .ico{flex:none;font-size:16px;line-height:1.6}
+  .tip .tip-label{font-weight:700;color:var(--green-strong);margin-right:2px}
+  ol,ul{margin:0 0 14px;padding-left:24px}
+  li{margin:7px 0}
+  li::marker{color:var(--green);font-weight:700}
+  .callout{
+    background:#f7f9fb;border:1px solid var(--line);border-radius:9px;
+    padding:14px 18px;margin:0 0 20px;font-size:15.5px;
+  }
+  .block{border:1px solid var(--line);border-radius:9px;padding:16px 20px 8px;margin-bottom:16px}
+  .block.ok{background:#fbfefd;border-color:#cfe9df}
+  .block.no{background:#fffdf8;border-color:#f0e0bd}
+  .block h3{margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .block h3 .badge{
+    font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.3px;
+  }
+  .block.ok h3 .badge{background:var(--green-soft);color:var(--green-strong)}
+  .block.no h3 .badge{background:var(--amber-soft);color:var(--amber)}
+  .step{
+    display:flex;gap:16px;padding:18px 0;
+    border-top:1px solid #eaeef2;
+  }
+  .step:first-of-type{border-top:none;padding-top:8px}
+  .step .n{
+    flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;
+  }
+  .step .body{flex:1;min-width:0}
+  .step h3{margin:2px 0 10px;font-size:16.5px}
+  .step .tbl-wrap{margin-bottom:12px}
+  .preview a{display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+  .preview img{display:block;width:100%;height:auto}
+  .preview .cap{
+    margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;
+  }
+  @media (max-width:640px){
+    .site-header{padding:32px 0 28px}
+    .brand h1{font-size:23px}
+    .tagline{margin-left:0;font-size:15px}
+    section{padding:22px 18px 24px}
+    h2{font-size:19px}
+    .copy-btn{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">AI</span>
+      <h1>ChatGPT 订阅充值</h1>
+    </div>
+    <p class="tagline">ChatGPT Plus / Pro 订阅充值，24 小时自助下单。</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#price">套餐价格</a>
+    <a href="#website">充值自助网站</a>
+    <a href="#conditions">开通条件</a>
+    <a href="#guarantee">保障与售后</a>
+    <a href="#invoice">开票申请</a>
+    <a href="#preview">网站预览</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="price">
+    <h2>套餐价格</h2>
+    <div class="tbl-wrap">
+      <table class="price-tbl">
+        <thead><tr><th>套餐</th><th class="num">价格（元）</th></tr></thead>
+        <tbody>
+          <tr><td>Plus</td><td class="num">128</td></tr>
+          <tr><td>Pro 5x</td><td class="num">688</td></tr>
+          <tr><td>Pro 20x</td><td class="num">1199</td></tr>
+          <tr><td>Pro 50x</td><td class="num">3600</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="website">
+    <h2>充值自助网站</h2>
+    <div class="link-box">
+      <span class="label">24 小时营业：</span>
+      <a class="link" id="orderLink" href="https://prodclub.ai/r/G8T4RH" target="_blank" rel="noopener">https://prodclub.ai/r/G8T4RH</a>
+      <button class="copy-btn" id="copyBtn" type="button">复制链接</button>
+    </div>
+    <div class="tip">
+      <span class="ico">💡</span>
+      <span><span class="tip-label">提示：</span>平台服务器位于国外，如果打开网站时加载缓慢或卡顿，可以试试开个梯子再访问。</span>
+    </div>
+    <p>请复制上方完整链接，粘贴到浏览器地址栏打开。下单或分享给朋友时，也请使用这条原链接，以便自动携带优惠码。</p>
+    <p><strong>优惠码永久有效。</strong> 直接打开网站域名无法享受该链接的优惠价，只能按原价购买。</p>
+  </section>
+
+  <section id="conditions">
+    <h2>ChatGPT Plus / Pro 开通条件</h2>
+    <div class="callout">以下为本充值渠道的开通条件。<strong>免费账号可开通 Plus 或 Pro；已有 Plus 订阅时，仅菲律宾区付费的 Plus 可直接升级 Pro，其他地区需等待订阅到期。</strong></div>
+
+    <div class="block ok">
+      <h3><span class="badge">可以开通</span>可以开通的账号</h3>
+      <ol>
+        <li><strong>免费账号（当前没有订阅）</strong>：Plus、Pro 均可开通。</li>
+        <li><strong>菲律宾区付费的 Plus 账号</strong>：可直接升级到 Pro，无需等待到期。升级后联系客服，可申请退还 Plus 差价；原 Plus 订阅不是在本渠道购买的，也可申请。</li>
+      </ol>
+    </div>
+
+    <div class="block no">
+      <h3><span class="badge">暂无法开通</span>暂时无法开通的情况</h3>
+      <ol>
+        <li><strong>已有 Plus，还想购买 Plus</strong>：Plus 仅可开通在免费账号上，不能叠加，也不能提前续费。请等现有订阅到期、账号恢复为免费版（Free）后再购买。</li>
+        <li><strong>其他地区付费的 Plus 想升级 Pro</strong>：例如美国区、土耳其区、日本区等，需等待现有订阅到期。</li>
+        <li><strong>iOS / App Store 订阅刚到期</strong>：苹果一般还有约 72 小时的宽限期。在此期间，即使账号显示免费版，本渠道仍无法开通，需等待宽限期结束。</li>
+        <li><strong>团队 / 企业账号（Team、Business、Enterprise）</strong>：无法通过本渠道开通个人订阅，请使用个人账号。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="guarantee">
+    <h2>订阅保障与售后</h2>
+    <ul>
+      <li>30 天质保订阅，使用正规 Visa / 万事达卡充值。</li>
+      <li>已付款但未兑换，或不想充值了，可随时申请退款。</li>
+      <li>订阅掉了，可扣除已使用天数后退款。</li>
+    </ul>
+  </section>
+
+  <section id="invoice">
+    <h2>开票申请步骤与须知</h2>
+    <p>本渠道支持开具<strong>普通发票</strong>，开票项目为<strong>技术服务费</strong>。申请时，请将<strong>订单号、开票信息、开票金额</strong>三项资料一次性发齐给客服。</p>
+
+    <div class="step">
+      <div class="n">1</div>
+      <div class="body">
+        <h3>确认订单符合开票条件</h3>
+        <ul>
+          <li>仅限带有「可开发票」标记的报价，且订单已开通成功，才可申请。</li>
+          <li><strong>USDT 付款的订单无法开票；需要发票，请使用支付宝付款。</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">2</div>
+      <div class="body">
+        <h3>准备并提交资料</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>资料</th><th>具体要求</th></tr></thead>
+            <tbody>
+              <tr><td>订单号</td><td>提供以 <code>po_</code> 开头的订单号，可在下单邮箱收到的订单邮件中查看。请勿提供支付宝交易号。多笔订单合并开票时，请一次性提供每笔订单号。</td></tr>
+              <tr><td>公司 / 单位开票信息</td><td>抬头 + 税号；学校的统一社会信用代码即税号。</td></tr>
+              <tr><td>个人开票信息</td><td>姓名 + 身份证号。</td></tr>
+              <tr><td>开票金额</td><td>提交前与客服确认最终开票金额。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">3</div>
+      <div class="body">
+        <h3>确认并单独支付开票费用</h3>
+        <ul>
+          <li>费用按 <strong>最终确认的开票金额 × 5%</strong> 收取，按开票金额计算，并非按实际付款金额计算。</li>
+          <li>例如，确认开票金额为 1200 元，需另付 <code>1200 × 5% = 60 元</code>。</li>
+          <li>该费用须通过<strong>客服提供的收款码单独支付</strong>，不能并入订单，也不能计入发票金额。</li>
+          <li>付款后，请将转账截图发给客服；付款金额须与确认的费用一致。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">4</div>
+      <div class="body">
+        <h3>核对信息并等待开票</h3>
+        <ul>
+          <li>开票金额须在提交前确认，交给财务后无法修改。请同时仔细核对抬头、税号等信息。</li>
+          <li>发票开好后，如需更换抬头，须重新开具，并再次支付 5% 费用。</li>
+          <li>资料齐全、金额确认且费用到账后，一般 <strong>1 个工作日内</strong>开好。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="preview" class="preview">
+    <h2>网站预览</h2>
+    <a href="https://prodclub.ai/r/CTDYY5" target="_blank" rel="noopener" title="上传预览图">
+      <img src="assets/prodclub-homepage.jpg" alt="ProdClub 网站预览" title="上传预览图">
+    </a>
+    <p class="cap">ProdClub 网站预览</p>
+  </section>
+
+</main>
+
+<script>
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = document.getElementById('orderLink').href;
+    var btn = this;
+    var done = function(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制链接'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function(){ fallback(url, done); });
+    } else { fallback(url, done); }
+    function fallback(text, cb){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); cb(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+
+</body>
+</html>
